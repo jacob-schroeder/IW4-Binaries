@@ -1,5 +1,5 @@
 # Multiplayer Patch
-> Version 2.6.6
+> Version 2.6.7
 
 This default_mp.self is a modified version of TU 1.14.
 

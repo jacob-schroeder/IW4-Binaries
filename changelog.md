@@ -1,5 +1,11 @@
 # Changelog
 
+## Changes in 2.6.7
+
+- Restored the **Apply** and **Cancel** popup buttons when selecting a patch.
+- Fixed duplicate map names in **Private Match** → **Custom Maps** after switching patches.
+- Multiplayer now shares one installed-map scan across all four local-client UI slots and sorts **Custom Maps** when the list first opens.
+
 ## Changes in 2.6.6
 
 - Renamed **Patches & Weapons** to **Patches**. **Stock weapons** and **Custom weapons** appear first. A gradient divider separates them from **Default** and installed patches.
