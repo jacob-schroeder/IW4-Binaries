@@ -80,7 +80,9 @@ Review the candidate commit and signed manifest, then create a protected tag
 `client-vX.Y.Z` on that exact commit. Configure a repository ruleset for
 `client-v*` and `client-test-v*` so only trusted maintainers may create tags,
 and prevent updates and deletion. Limit the `client-production` environment to
-matching release tags. The workflow runs on tag push, uses the public key
+matching release tags and the default branch. To dispatch an existing tag,
+open Actions → Publish PS3 client → Run workflow, select `main`, and enter
+the exact tag. Both dispatch and tag push use the public key
 to verify the candidate, publishes to the CDN, then mirrors the exact SELF to
 a stable, explicitly non-latest GitHub Release. Runs are grouped by tag so a
 different pending version is not canceled. The CDN archives signed versions
