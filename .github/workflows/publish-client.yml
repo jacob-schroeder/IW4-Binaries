@@ -43,7 +43,7 @@ jobs:
 
           version_pattern = rb'(?:0|[1-9][0-9]{0,2})\.(?:0|[1-9][0-9]{0,2})\.(?:0|[1-9][0-9]{0,2})'
           data = Path('release/stable.txt').read_bytes()
-          match = re.fullmatch(rb'IW4UPDATE1\n(' + version_pattern + rb')\n([1-9][0-9]*)\n([0-9a-f]{64})\n([0-9a-f]{512})\n', data)
+          match = re.fullmatch(rb'IW4UPDATE1\n(' + version_pattern + rb')\n([1-9][0-9]*)\n([0-9a-f]{64})\n(?P<signature>[0-9a-f]{512})\n', data)
           if not match:
               raise SystemExit('Invalid stable.txt format')
           version, size, digest, signature = match.groups()
@@ -57,7 +57,7 @@ jobs:
               raise SystemExit('Invalid SELF size')
           if hashlib.sha256(asset.read_bytes()).hexdigest().encode('ascii') != digest:
               raise SystemExit('SELF SHA-256 mismatch')
-          signed = data[:match.start(5)]
+          signed = data[:match.start('signature')]
           with tempfile.TemporaryDirectory() as temp:
               prefix = Path(temp, 'prefix')
               sig = Path(temp, 'signature')
