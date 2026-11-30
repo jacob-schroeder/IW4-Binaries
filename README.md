@@ -1,16 +1,19 @@
 # Multiplayer Patch
-> Version 2.6.7
+> Version 2.7.1 (public updater test)
 
 This default_mp.self is a modified version of TU 1.14.
 
 [Changelog](changelog.md)
 
-## How to use
-- Navigate to the release folder and select your region.
-- Then download either a CFW or HEN version of the binary.
-- Place the downloaded default_mp.self in your game update directory.
-> /dev_hdd0/game/{region}/usdir/default_mp.self
-- That's it!
+## How to install
+
+Download [default_mp.self](release/default_mp.self) and copy it to
+`/dev_hdd0/game/<TITLE_ID>/USRDIR/default_mp.self` on your PS3.
+Use your installed title ID, for example `BLUS30377` or `BLES00683`. CFW and HEN use the same file.
+
+To try the automatic upgrade, launch the updater-enabled 2.7.0 client and accept the 2.7.1 offer. On future launches the multiplayer menu checks for a newer signed client. Choose Yes to install and restart, or No to dismiss that version. A newer version can still prompt you.
+
+Previous tagged versions are available in [GitHub Releases](https://github.com/jacob-schroeder/IW4-Binaries/releases).
 
 ## Features
 - Supports online play
@@ -46,7 +49,7 @@ This release includes several rounds of protection against malicious network tra
 - **Host Freezes.** r_fullbright dvar access blocked.
 - **Name Spoofing.** Hosts will not be able to rename you on client facing screens.
 
-Compressed CFW and HEN releases are available for all seven supported regions.
+Regional CFW and HEN files from 2.6.7 remain in the release subdirectories for manual recovery.
 
 ## Technical analysis — developers and reverse engineers
 

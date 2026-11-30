@@ -1,0 +1,107 @@
+name: Publish PS3 client
+
+on:
+  push:
+    tags:
+      - 'client-v*'
+      - 'client-test-v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: client-publication-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: client-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify signed candidate and tag
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import re
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          version_pattern = rb'(?:0|[1-9][0-9]{0,2})\.(?:0|[1-9][0-9]{0,2})\.(?:0|[1-9][0-9]{0,2})'
+          data = Path('release/stable.txt').read_bytes()
+          match = re.fullmatch(rb'IW4UPDATE1\n(' + version_pattern + rb')\n([1-9][0-9]*)\n([0-9a-f]{64})\n([0-9a-f]{512})\n', data)
+          if not match:
+              raise SystemExit('Invalid stable.txt format')
+          version, size, digest, signature = match.groups()
+          version = version.decode('ascii')
+          if os.environ['RELEASE_TAG'] not in ('client-v' + version, 'client-test-v' + version):
+              raise SystemExit('Tag does not match signed manifest')
+          if Path('version.txt').read_text(encoding='ascii').strip() != version:
+              raise SystemExit('version.txt does not match signed manifest')
+          asset = Path('release/default_mp.self')
+          if not 1 <= int(size) <= 16 * 1024 * 1024 or asset.stat().st_size != int(size):
+              raise SystemExit('Invalid SELF size')
+          if hashlib.sha256(asset.read_bytes()).hexdigest().encode('ascii') != digest:
+              raise SystemExit('SELF SHA-256 mismatch')
+          signed = data[:match.start(5)]
+          with tempfile.TemporaryDirectory() as temp:
+              prefix = Path(temp, 'prefix')
+              sig = Path(temp, 'signature')
+              prefix.write_bytes(signed)
+              sig.write_bytes(bytes.fromhex(signature.decode('ascii')))
+              subprocess.run(['openssl', 'dgst', '-sha256', '-verify', 'release-keys/client-update.pem', '-signature', str(sig), str(prefix)], check=True)
+          PY
+
+      - name: Publish to first-party CDN
+        env:
+          PUBLISH_KEY: ${{ secrets.CLIENT_PUBLISH_SSH_KEY }}
+          PUBLISH_HOST_KEY: ${{ vars.CLIENT_PUBLISH_HOST_KEY }}
+          PUBLISH_HOST: ${{ vars.CLIENT_PUBLISH_HOST }}
+          PUBLISH_USER: ${{ vars.CLIENT_PUBLISH_USER }}
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/client-ssh"
+          printf '%s\n' "$PUBLISH_KEY" > "$RUNNER_TEMP/client-ssh/key"
+          chmod 600 "$RUNNER_TEMP/client-ssh/key"
+          printf '%s\n' "$PUBLISH_HOST_KEY" > "$RUNNER_TEMP/client-ssh/known_hosts"
+          remote_command=()
+          if [[ "${GITHUB_REF_NAME}" == client-test-v* ]]; then
+            remote_command=(candidate)
+          fi
+          tar -cf - release/default_mp.self release/stable.txt | ssh -i "$RUNNER_TEMP/client-ssh/key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/client-ssh/known_hosts" -o BatchMode=yes "$PUBLISH_USER@$PUBLISH_HOST" "${remote_command[@]}"
+
+      - name: Mirror exact SELF to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          release_options=()
+          expected_prerelease=false
+          if [[ "$RELEASE_TAG" == client-test-v* ]]; then
+            release_options=(--prerelease)
+            expected_prerelease=true
+          fi
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" release/default_mp.self --verify-tag --latest=false "${release_options[@]}" --title "PS3 Client ${RELEASE_TAG#client-}" --notes "Single 3.55 APP SELF for the PS3 client. The first-party CDN is the updater source."
+          else
+            if [ "$(gh release view "$RELEASE_TAG" --json isDraft,isPrerelease --jq '.isDraft')" != false ] || [ "$(gh release view "$RELEASE_TAG" --json isPrerelease --jq '.isPrerelease')" != "$expected_prerelease" ]; then
+              echo 'Existing release has the wrong draft or prerelease state' >&2
+              exit 1
+            fi
+            gh release edit "$RELEASE_TAG" --latest=false
+            if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | grep -Fxq 'default_mp.self'; then
+              mkdir -p "$RUNNER_TEMP/client-mirror"
+              gh release download "$RELEASE_TAG" -p default_mp.self -D "$RUNNER_TEMP/client-mirror"
+              cmp release/default_mp.self "$RUNNER_TEMP/client-mirror/default_mp.self"
+            else
+              gh release upload "$RELEASE_TAG" release/default_mp.self
+            fi
+          fi

@@ -1,5 +1,15 @@
 # Changelog
 
+## Changes in 2.7.1
+
+- Public updater candidate. The displayed version advances from 2.7.0 to 2.7.1 so you can verify installation and restart on console.
+
+## Changes in 2.7.0
+
+- Install one multiplayer SELF on CFW or HEN under your own title ID.
+- The multiplayer menu can offer a first-party client update. Accept to install and restart, or dismiss that version and keep playing.
+- Game logs, including download errors, now go under `USRDIR/logs/`. The lobby opens with “Welcome to Modern Warfare 2” until the publisher message arrives.
+
 ## Changes in 2.6.7
 
 - Restored the **Apply** and **Cancel** popup buttons when selecting a patch.
