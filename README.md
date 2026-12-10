@@ -1,16 +1,15 @@
 # Multiplayer Patch
-> Version 2.6.7
+> Version 2.7.0
 
 This default_mp.self is a modified version of TU 1.14.
 
 [Changelog](changelog.md)
 
-## How to use
-- Navigate to the release folder and select your region.
-- Then download either a CFW or HEN version of the binary.
-- Place the downloaded default_mp.self in your game update directory.
-> /dev_hdd0/game/{region}/usdir/default_mp.self
-- That's it!
+## How to install
+
+Download [default_mp.self](release-mp/default_mp.self) and copy it to
+`/dev_hdd0/game/<TITLE_ID>/USRDIR/default_mp.self` on your PS3.
+Use your installed title ID, for example `BLUS30377` or `BLES00683`.
 
 ## Features
 - Supports online play
@@ -45,8 +44,6 @@ This release includes several rounds of protection against malicious network tra
 - **Compatibility preserved.** Weapon validation follows the current weapon registry, including custom weapons. Stock GSC host migration retains its normal path; outgoing migration from a custom GSC host ends the match.
 - **Host Freezes.** r_fullbright dvar access blocked.
 - **Name Spoofing.** Hosts will not be able to rename you on client facing screens.
-
-Compressed CFW and HEN releases are available for all seven supported regions.
 
 ## Technical analysis — developers and reverse engineers
 

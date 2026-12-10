@@ -1,3 +1,7 @@
 # macOS metadata
 .DS_Store
 .ds_store
+
+/PUBLISHING.md
+/release-keys/
+/scripts/
