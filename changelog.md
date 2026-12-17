@@ -1,5 +1,10 @@
 # Changelog
 
+## Changes in 2.7.3
+
+- Multiplayer scripts can control up to 17 bots within the match's player limit. Installing the client alone adds no bots. A separate GSC patch supplies their behavior.
+- Patch authors can pass a display name to `addTestClient()`. Calling it without a name keeps the default naming behavior.
+
 ## Changes in 2.7.2
 
 - Fixed a Content menu failure when the catalog grew beyond 24 packages or 128 files.
