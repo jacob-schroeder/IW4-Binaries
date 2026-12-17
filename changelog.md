@@ -1,5 +1,11 @@
 # Changelog
 
+## Changes in 2.7.2
+
+- Fixed a Content menu failure when the catalog grew beyond 24 packages or 128 files.
+- Custom Maps can update its previews and titles even when a package fails validation.
+- The Content menu now indexes maps, weapons and patches as the catalog loads so it can find filtered entries directly.
+
 ## Changes in 2.7.0
 
 - Install one multiplayer SELF on CFW or HEN under your own title ID.

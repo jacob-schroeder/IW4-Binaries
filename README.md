@@ -1,6 +1,6 @@
 # Multiplayer Patch
 
-**Version 2.7.0** for Modern Warfare 2 on PS3. The multiplayer executable is based on title update 1.14.
+**Version 2.7.2** for Modern Warfare 2 on PS3. The multiplayer executable is based on title update 1.14.
 
 ## How to install
 
