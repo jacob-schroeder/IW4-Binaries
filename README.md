@@ -63,16 +63,17 @@ For streamed sounds, Mod Loader uses FileIndex `-1` to select `{mapname}_snd.pak
 - Increased allocation for larger gsc scripts patches.
 - Restored custom GSC script loading. Stock weapons retain their stock ammo and clip indexes when custom weapons are loaded.
 
-## Security fixes — player summary
+## Security fixes for players
 
-This release includes several rounds of protection against malicious network traffic and in-game messages.
+The patch includes safeguards for online play. The project documents a fix for the remote code execution issue [CVE-2018-10718](DEVELOPER.md#cve-2018-10718), but its effectiveness in the final 2.7.0 build remains unverified. You can [check your download](DEVELOPER.md#identifying-the-release) against the published SHA-256.
 
-- **Stronger protection against crashes and unauthorized code execution.** Unsafe compressed messages and malformed party-join requests are rejected before they can corrupt game memory.
-- **Safer weapons and effects.** Invalid weapon data, shellshock settings, sound settings, and destructible-object events are handled safely.
-- **Safer text and menus.** Oversized messages, translations, vote text, and disconnect notices can no longer overrun the buffers covered by these fixes.
-- **More robust network handling.** Added checks for malformed scoreboard entries, invalid relay destinations, oversized queued packets, and invalid message acknowledgments.
-- **Protection against forced match disruption.** Non-host players cannot abuse the patched end-match menu actions or force an active host onto the host-migration screen.
-- **Compatibility preserved.** Weapon validation follows the current weapon registry, including custom weapons. Stock GSC host migration retains its normal path; outgoing migration from a custom GSC host ends the match.
-- **Host freezes.** `r_fullbright` dvar access is blocked.
-- **Name spoofing.** Hosts cannot rename you on client-facing screens.
-- **Invalid characters.** Setting a dvar with invalid characters no longer freezes your console.
+- **Compressed messages and party joins.** The patch limits how much data a message can expand into and checks party-join requests before processing them.
+- **Weapons and effects.** The game checks weapon and shellshock indexes, sound priorities, and destructible-object events before using them.
+- **Text and menus.** The patch limits the length of messages, translations, and vote text. It treats disconnect notices as plain text and checks for malformed inline images.
+- **Network traffic.** The game checks scoreboard entries, relay destinations, queued packet sizes, and message acknowledgments.
+- **Match control.** The patched end-match menu actions require host authorization. The game ignores requests to show the host migration screen while the host is running a match normally.
+- **Compatibility.** Weapon checks include custom weapons. Stock GSC host migration works as usual. When a host using custom GSC starts migration, the game ends the match.
+- **Host freezes and name spoofing.** The client blocks host requests to change `r_fullbright` and preserves your displayed name during incremental updates.
+- **Invalid characters.** The patch addresses a reported freeze when a game setting (dvar) contains invalid characters.
+
+During [online play on PS3 hardware](DEVELOPER.md#other-client-protections), a host tried to freeze the game and rename the player. Neither attempt succeeded.
