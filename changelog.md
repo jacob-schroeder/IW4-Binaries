@@ -1,5 +1,11 @@
 # Changelog
 
+## Changes in 2.7.4
+
+- Open **Play Online** → **Server Browser** to find and join compatible IW4x matches using stock weapons.
+- Press **Square** to show only PS3-compatible servers. Select a server with **Cross** to check its map, mode and ping, then press **Cross** again to join.
+- Choose your class before spawning in IW4x matches. Supported extra IW4x weapons track ammo separately and use fallback PS3 models. Some weapons may be invisible in first person.
+
 ## Changes in 2.7.3
 
 - Multiplayer scripts can control up to 17 bots within the match's player limit. Installing the client alone adds no bots. A separate GSC patch supplies their behavior.
