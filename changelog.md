@@ -1,5 +1,14 @@
 # Changelog
 
+## Changes in 2.7.5
+
+- The client now sends the game's trigger presses and releases to IW4x servers and preserves recoil tilt in movement updates. These fixes address missing input that could lead to false flags. Server admins still handle existing bans and appeals.
+- The server browser shows your player name and public IW4x GUID. Server Info displays the server's kick reason when one is provided. Joining is more reliable when replies arrive out of order.
+- XP, career stats, accolades, personal bests and supported stock challenges now carry over to your existing online profile when an IW4x server sends progress updates.
+- Fixed One Man Army class selection in IW4x matches and improved handling of short melee taps and simultaneous inputs while aiming.
+- Improved IW4x snapshot decoding and restored missing events for missile impacts, turrets, trophy systems and physics effects.
+- Includes the PS5SX3 startup fix from the revised 2.7.4 download. PS3, RPCS3 and PS5SX3 use one signed multiplayer file.
+
 ## Changes in 2.7.4
 
 - Open **Play Online** → **Server Browser** to find and join compatible IW4x matches using stock weapons.

@@ -1,12 +1,14 @@
 # Multiplayer Patch
 
-**Version 2.7.4** for Modern Warfare 2 on PS3. The multiplayer executable is based on title update 1.14.
+**Version 2.7.5** for Modern Warfare 2 on PS3. The multiplayer executable is based on title update 1.14.
 
 ## How to install
 
 Download the [3.55 non-NPDRM multiplayer SELF](release-mp/default_mp.self?raw=true) and copy it to
 `/dev_hdd0/game/<TITLE_ID>/USRDIR/default_mp.self` on your PS3.
-Use your installed title ID, for example `BLUS30377` or `BLES00683`.
+Use your installed title ID, for example `BLUS30377` or `BLES00683`. The same file is used on PS3, RPCS3 and PS5SX3.
+
+If you already have the in-game updater, accept the 2.7.5 update when you start Multiplayer.
 
 ## Documentation
 
